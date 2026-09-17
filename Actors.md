@@ -1,9 +1,8 @@
-Primary Actor – Logged-in User:
-A logged-in BookWyrm user is a primary actor who can perform actions in the system, such as submitting a report about another user.
-Supporting Actor – External SMTP Email Server:
-The external SMTP email server is a supporting actor that provides BookWyrm with the service needed to send email notifications, including notifications about moderation reports.
+Primary Actor – Logged-in Reader:
+A logged-in reader is the primary actor who uses BookWyrm to record reading activity, publish book reviews, and import their reading history.
 
-Offstage Actor – Reported User:
-The reported user is an offstage actor because they are affected by a moderation report and its outcome without directly participating in the process of submitting the report.
+Supporting Actor – External Book Data Service:
+An external book data service is a supporting actor that can provide book information to BookWyrm when imported books cannot be matched using local data.
 
-evidence: bookwyrm/views/report.py, bookwyrm/settings.py, bookwyrm/emailing.py, and bookwyrm/models/report.py.
+Offstage Actor – Follower of the Reader:
+A follower of the reader is an offstage actor who may have an interest in reviews and reading updates shared by the reader but does not directly participate in creating them.
