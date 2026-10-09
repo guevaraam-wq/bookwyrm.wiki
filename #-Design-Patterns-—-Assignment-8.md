@@ -57,3 +57,24 @@ This makes the code easier to read, reduces duplicated logic, and separates resp
 ## 5. Conclusion
 
 These patterns helped me understand how design decisions affect a real open-source project. I learned that design patterns can make code easier to maintain, especially when an application supports several different services.
+
+## 6. UML Diagrams
+
+I created four Mermaid UML diagrams to show how these patterns work in BookWyrm.
+
+- [[Template Method Diagram](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-template-method.md)](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-template-method.md)
+- [[Observer Diagram](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-observer.md)](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-observer.md)
+- [[Adapter Diagram](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-adapter.md)](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-adapter.md)
+- [[Factory Method Diagram](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-factory-method.md)](https://github.com/guevaraam-wq/bookwyrm/blob/main/docs/a8-factory-method.md)
+
+## 7. Implementation Commits
+
+**Factory Method:** [[View commit](https://github.com/guevaraam-wq/bookwyrm/commit/5880833d3)](https://github.com/guevaraam-wq/bookwyrm/commit/5880833d3)
+
+**GRASP Information Expert:** [[View commit](https://github.com/guevaraam-wq/bookwyrm/commit/0c6f586c7)](https://github.com/guevaraam-wq/bookwyrm/commit/0c6f586c7)
+
+**UML Diagrams:** [[View commit](https://github.com/guevaraam-wq/bookwyrm/commit/fee2f5e5a)](https://github.com/guevaraam-wq/bookwyrm/commit/fee2f5e5a)
+
+## 8. AI Usage
+
+I used ChatGPT to help identify design patterns in BookWyrm, understand unfamiliar code, create UML diagrams, and troubleshoot implementation errors. I also used it to help develop tests and organize my documentation. I reviewed the changes and ran tests to check that the implementation worked.
