@@ -340,6 +340,16 @@ The SBOM shows which dependencies are included in the Docker image, but it does 
 
 Using Syft and Grype regularly, reviewing security advisories, and keeping dependencies updated would improve software supply chain security.
 
+### Direct Dependencies vs. SBOM Components
+
+I examined BookWyrm's `pyproject.toml` file to identify its declared dependencies.
+
+BookWyrm declares 42 main application dependencies, along with 3 explicitly constrained indirect dependencies and 16 development dependencies. This gives a total of 61 declared dependency entries.
+
+The Docker SBOM generated using Syft contains 4,239 components.
+
+The SBOM contains significantly more components because it includes transitive dependencies, operating-system packages, and files included in the Docker image, rather than only the dependencies explicitly listed by the project.
+
 ### References
 
 - [[aiohttp Security Advisory GHSA-2g87-pp6c-29x5](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5)](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5)
