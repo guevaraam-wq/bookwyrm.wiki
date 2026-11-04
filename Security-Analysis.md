@@ -461,3 +461,18 @@ After implementation, all 15 login tests passed, as reported by Codex.
 The control does not completely prevent brute-force attacks. Attackers using multiple IP addresses could avoid the limit, and users sharing an IP address could temporarily block each other. Reverse-proxy configuration also affects whether the application sees the correct client IP.
 
 **Security fix commit:** [[056ab0d74](https://github.com/guevaraam-wq/bookwyrm/commit/056ab0d74)](https://github.com/guevaraam-wq/bookwyrm/commit/056ab0d74)
+
+
+### Trust Boundary Protected
+
+**Crossing 1: User to Application**
+
+This security control protects Crossing 1 from my Part 3 trust boundary diagram. This is where an unauthenticated user sends login credentials from their browser to the BookWyrm application.
+
+Previously, the login view did not limit repeated failed authentication attempts. The new rate-limiting control checks the number of failed attempts from an IP address before processing another login request.
+
+This helps mitigate **Threat 1: Account Impersonation Through Login** from my STRIDE threat model.
+
+The control belongs in `bookwyrm/views/landing/login.py` because that component handles login requests and can reject excessive attempts before authentication occurs.
+
+The control does not prevent stolen-session attacks, credential theft, or attempts distributed across multiple IP addresses.
