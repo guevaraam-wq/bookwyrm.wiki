@@ -32,6 +32,7 @@ If the security controls work, the attack may be prevented or its impact reduced
 **STRIDE Category:** Spoofing
 
 **OWASP Top 10 Category:** A07:2021 – Identification and Authentication Failures
+<img width="949" height="453" alt="image" src="https://github.com/user-attachments/assets/3dcadd19-0632-4691-b136-d7e87998cbdf" />
 
 
 ### Misuse Case 2: Modify Another User's Review
@@ -96,6 +97,8 @@ The diagram identifies checks that need to be verified in the actual code, inclu
 ### Problematic Trust Assumption
 
 One dangerous assumption would be that information coming from the database or an external book service is automatically safe. BookWyrm should not trust data simply because it comes from another system or an internal component.
+
+<img width="1329" height="340" alt="image" src="https://github.com/user-attachments/assets/68e764f4-7e45-4362-8567-5cc05b526ebd" />
 
 
 ### Threat 1: Account Impersonation Through Login
