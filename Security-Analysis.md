@@ -350,6 +350,33 @@ The Docker SBOM generated using Syft contains 4,239 components.
 
 The SBOM contains significantly more components because it includes transitive dependencies, operating-system packages, and files included in the Docker image, rather than only the dependencies explicitly listed by the project.
 
+### Release Provenance and Build Integrity
+
+I examined `.github/workflows/container.yml` to see how BookWyrm builds and publishes its container images.
+
+The workflow uses GitHub Actions and a reusable Docker build workflow. It includes the following settings:
+
+```yaml
+sbom: true
+sign: false
+```
+
+This shows that SBOM generation is enabled, but container image signing is disabled.
+
+The workflow also grants `id-token: write` permission, which can support signing attestations using GitHub OIDC. However, this permission alone does not confirm that signed build attestations are being published.
+
+Based on the workflow configuration, I could not establish that someone downloading a BookWyrm release image could cryptographically verify that it was built from the claimed source commit.
+
+**OWASP Category:** A08:2021 – Software and Data Integrity Failures.
+
+**Recommended Improvement:**
+
+I recommend enabling container image signing and publishing verifiable build provenance attestations during releases. This would allow users to verify the origin of published images and help detect unauthorized modifications.
+
+The main cost to maintainers would be configuring and maintaining the signing process, managing permissions, and ensuring that the release workflow continues to work correctly.
+
+This would improve the security of BookWyrm's software supply chain.
+
 ### References
 
 - [[aiohttp Security Advisory GHSA-2g87-pp6c-29x5](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5)](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5)
