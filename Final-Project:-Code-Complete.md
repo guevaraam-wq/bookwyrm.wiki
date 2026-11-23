@@ -87,4 +87,5 @@ I would define the form's error-recovery behavior and explicit status text in th
 | `51747c69d` | Add final project PR and wiki drafts |
 | Submission verification commit | Record live browser and Django pin checks |
 
+## AI use log
 I used ChatGPT and Codex to help plan, design, implement, test, and document my BookWyrm bulk connector management feature. AI also helped me identify security concerns, fix issues, review my code, and make sure the project met the assignment requirements.
