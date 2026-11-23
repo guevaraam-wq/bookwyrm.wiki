@@ -65,7 +65,7 @@ I ran Playwright with Chrome 157.0.8103.79 against Settings → Connectors in an
 
 ## Manual testing instructions
 
-Manual browser testing has not been completed.
+Automated browser testing was completed successfully using both mouse and keyboard controls, including with JavaScript disabled. Additional manual testing with a screen reader is still recommended.
 
 1. In a development instance, sign in as an administrator and open **Settings → Connectors** with existing external and BookWyrm test connectors. [Developer environment setup](https://docs.joinbookwyrm.com/install-dev.html)
 2. Use Tab and Space to select rows across both groups. Use a screen reader to confirm that the checkbox announces the connector and state. Repeat with JavaScript disabled.
